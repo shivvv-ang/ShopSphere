@@ -1,0 +1,16 @@
+
+# Always pulls the latest Node.js Alpine version
+FROM node:alpine  
+
+WORKDIR /usr/src/app  
+
+COPY package*.json ./  
+
+RUN npm ci --production  
+
+COPY . .  
+
+EXPOSE 8003
+
+CMD ["node", "src/index.js"]
+
